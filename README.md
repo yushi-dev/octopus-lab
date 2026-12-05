@@ -15,10 +15,10 @@ A Linux command-line application that analyzes and compares file information.
 
 Features:
 
-    File size comparison
-    Permission comparison
-    Last modified time comparison
-    Unsolicited opinions from an octopus 🐙
+* File size comparison
+* Permission comparison
+* Last modified time comparison
+* Unsolicited opinions from an octopus 🐙
 
 ## Future Plans
 
