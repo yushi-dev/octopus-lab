@@ -11,7 +11,7 @@ My first memorable C application.
 
 ### Octopus File Analyzer
 
-A Linux command-line application that analyzes and compares file information.
+A Linux command-line application that analyzes and compares information from two files.
 
 Features:
 
