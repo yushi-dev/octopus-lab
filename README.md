@@ -1,19 +1,27 @@
-# File Integration Application
+# 🐙 Octopus Lab
 
+A collection of small projects, experiments, and occasional technical mischief.
+
+This repository serves as my personal playground for learning C, Linux, Bash, Git, and software development.
+
+## Projects
+
+### File Integration
 My first memorable C application.
 
-This application accepts two file names as arguments and displays their contents as a single output.
+### Octopus File Analyzer
 
-I created this project while learning:
+A Linux command-line application that analyzes and compares file information.
 
-* Command-line arguments
-* fopen()
-* fgets()
-* FILE pointers
+Features:
 
-## Example
+    File size comparison
+    Permission comparison
+    Last modified time comparison
+    Unsolicited opinions from an octopus 🐙
 
-./file-integration-app file1.txt file2.txt
+## Future Plans
 
-## Notes
-This project was developed as a personal learning exercise in C.
+More projects will appear here whenever curiosity wins against common sense.
+
+🐙 Warning: Some octopus-related ideas may be present.
