@@ -11,14 +11,14 @@ My first memorable C application.
 
 ### Octopus File Analyzer
 
-A Linux command-line application that analyzes and compares file information.
+A Linux command-line application that analyzes and compares information from two files.
 
 Features:
 
-    File size comparison
-    Permission comparison
-    Last modified time comparison
-    Unsolicited opinions from an octopus 🐙
+* File size comparison
+* Permission comparison
+* Last modified time comparison
+* Unsolicited opinions from an octopus 🐙
 
 ## Future Plans
 
