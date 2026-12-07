@@ -12,6 +12,13 @@
 // Main function.
 int main(int argc, char* argv[]) {
 
+    // Instantinate a CALC structure.
+    CALC calc;
+
+    calc.ptr_diff=diff;
+    calc.ptr_bitcalc=bitcalc;
+    calc.ptr_bitwise=bitwise;
+
     // Validate arguments and set up stat structures.
     if (cmdline_set(argc) != 0) {
     return 1;
@@ -44,16 +51,17 @@ int main(int argc, char* argv[]) {
     mode_t s2=st2.st_mode;
 
     // Extract owner permission bits.
-    mode_t st1_owner=(s1&448)>>6;
-    mode_t st2_owner=(s2&448)>>6;
+    
+    mode_t st1_owner=calc.ptr_bitwise(s1, 448, 6);
+    mode_t st2_owner=calc.ptr_bitwise(s2, 448, 6);
 
     // Extract group permission bits.
-    mode_t st1_group=(s1&56)>>3;
-    mode_t st2_group=(s2&56)>>3;
+    mode_t st1_group=calc.ptr_bitwise(s1, 56, 3);
+    mode_t st2_group=calc.ptr_bitwise(s2, 56, 3);
 
     // Extract other permission bits.
-    mode_t st1_other=(s1&7);
-    mode_t st2_other=(s2&7);
+    mode_t st1_other=calc.ptr_bitwise(s1, 7, 0);
+    mode_t st2_other=calc.ptr_bitwise(s2, 7, 0);
 
 
     puts("");
@@ -64,15 +72,15 @@ int main(int argc, char* argv[]) {
 
     printf("filename %s\n", argv[1]);
     printf("Owner:");
-    bitcalc(st1_owner);
+    calc.ptr_bitcalc(st1_owner);
     puts("");
     
     printf("Group:");
-    bitcalc(st1_group);
+    calc.ptr_bitcalc(st1_group);
     puts("");
     
     printf("Other:");
-    bitcalc(st1_other);
+    calc.ptr_bitcalc(st1_other);
     puts("");
 
     puts("");
@@ -83,11 +91,11 @@ int main(int argc, char* argv[]) {
     puts("");
     
     printf("Group:");
-    bitcalc(st2_group);
+    calc.ptr_bitcalc(st2_group);
     puts("");
     
     printf("Other:");
-    bitcalc(st2_other);
+    calc.ptr_bitcalc(st2_other);
     puts("");
 
     puts("");
@@ -105,7 +113,7 @@ int main(int argc, char* argv[]) {
         printf("Size of %s is %lldbyte and size of %s is %lldbyte.\n", argv[1], 
             (long long)st1.st_size, argv[2], (long long)st2.st_size);
         printf("Size difference is %lldbyte.\n", 
-            (long long)diff(st1.st_size, st2.st_size));
+            (long long)calc.ptr_diff(st1.st_size, st2.st_size));
     }
 
     else if (st1.st_size==st2.st_size)  {
@@ -131,7 +139,7 @@ int main(int argc, char* argv[]) {
         printf("Size of %s is %lldbyte and size of %s is %lldbyte.\n", argv[1], 
             (long long)st1.st_size, argv[2], (long long)st2.st_size);
         printf("Size difference is %lldbyte.\n", 
-            (long long)diff(st2.st_size, st1.st_size));
+            (long long)calc.ptr_diff(st2.st_size, st1.st_size));
     }
 
     sleep(2);
@@ -143,9 +151,9 @@ int main(int argc, char* argv[]) {
     float r2=(float)st2.st_size/st2.st_blksize;
 
     if (r1<0.2) {
+        puts("🐙");
         printf("%s uses only %ldbyte in a %ld-byte block.\n",
             argv[1], st1.st_size, st1.st_blksize);
-        puts("🐙");
         printf("Storage efficiency is %.1f%%.\n",r1*100);
         sleep(1);
 
@@ -153,9 +161,9 @@ int main(int argc, char* argv[]) {
     }
     
     if (r2<0.2) {
+        puts("🐙");
         printf("%s uses only %ldbyte in a %ld-byte block.\n",
             argv[2], st2.st_size, st2.st_blksize);
-        puts("🐙");
         printf("Storage efficiency is %.1f%%.\n",r2*100);
         sleep(1);
         puts("The storage might feel lonely today.");

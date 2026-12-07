@@ -4,20 +4,27 @@
 
 // Function definitions.
 
-off_t diff(off_t x, off_t y) {
+off_t diff(off_t size1, off_t size2) {
 
-    return x-y;
+    return size1-size2;
 
 }
 
-void bitcalc(mode_t x) {
+void bitcalc(mode_t permission) {
 
-    if (x&4) putchar('r');
+    if (permission&4) putchar('r');
     else putchar('-');
     
-    if (x&2) putchar('w');
+    if (permission&2) putchar('w');
     else putchar('-');    
     
-    if (x&1) putchar('x');
+    if (permission&1) putchar('x');
     else putchar('-');
+}
+
+
+mode_t bitwise(mode_t mode ,int mask, int shift) {
+
+    return (mode&mask)>>shift;
+
 }
