@@ -1,1 +1,2 @@
-octopus-file-analyzer/octopus_app
+octopus-file-analyzer/octopus_file_analyzer
+octopus-file-analyzer/*.o
